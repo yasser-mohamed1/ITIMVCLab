@@ -1,0 +1,44 @@
+@model CategoryIndexViewModel
+
+<div class="container py-4">
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="d-flex align-items-center mb-2">
+                <h3 class="mb-0 me-3">Categories</h3>
+                <a href="/Categories/Add" class="btn btn-primary btn-sm">
+                    <i class="fa-solid fa-plus"></i> Add Category
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-hover shadow-sm border">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Books Count</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Categories)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.BooksCount</td>
+                    <td>
+                        <a asp-controller="Categories" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">
+                            <i class="fa-solid fa-eye me-1"></i> Details
+                        </a>
+                        <a asp-controller="Categories" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning text-white">
+                            <i class="fa-solid fa-pen me-1"></i> Edit
+                        </a>
+                        <a asp-controller="Categories" asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">
+                            <i class="fa-solid fa-trash me-1"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,43 @@
+@model BookDetailsViewModel
+
+<div class="container py-5">
+    <div class="card shadow border-0 mx-auto" style="max-width: 700px;">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Book Details</h4>
+            @if (Model.SearchDate != null)
+            {
+                <span class="badge bg-light text-dark">Ref: @Model.SearchDate</span>
+            }
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4">Book Title</dt>
+                <dd class="col-sm-8">@Model.Title</dd>
+
+                <dt class="col-sm-4">ISBN</dt>
+                <dd class="col-sm-8">@Model.ISBN</dd>
+
+                <dt class="col-sm-4">Category</dt>
+                <dd class="col-sm-8">@Model.CategoryName</dd>
+
+                <dt class="col-sm-4">Price</dt>
+                <dd class="col-sm-8 text-success fw-bold">$@Model.Price</dd>
+            </dl>
+
+            @if (Model.ImagePaths != null && Model.ImagePaths.Any())
+            {
+                <hr />
+                <h5 class="mb-3">Attachments</h5>
+                <div class="d-flex flex-wrap gap-3">
+                    @foreach (var img in Model.ImagePaths)
+                    {
+                        <img src="~/@img" alt="Attachment" class="rounded border shadow-sm" style="width:150px; height:150px; object-fit:cover;" />
+                    }
+                </div>
+            }
+        </div>
+        <div class="card-footer bg-light">
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

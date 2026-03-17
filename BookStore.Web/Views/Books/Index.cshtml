@@ -1,0 +1,57 @@
+@model BookIndexViewModel
+
+<div class="container py-4">
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="d-flex align-items-center mb-2">
+                <h3 class="mb-0 me-3">Book Inventory</h3>
+                <a href="/Books/Add" class="btn btn-primary btn-sm">
+                    <i class="fa-solid fa-plus"></i> Add Book
+                </a>
+            </div>
+            @if (Model.SearchDate != null)
+            {
+                <small class="text-muted">Last visited at: @Model.SearchDate</small>
+            }
+        </div>
+        
+        <div class="col-md-6 text-end">
+            <form asp-action="Index" method="get" class="d-flex justify-content-end">
+                <select name="categoryId" asp-items="Model.Categories" class="form-select w-50 me-2">
+                    <option value="">-- All Categories --</option>
+                </select>
+                <button type="submit" class="btn btn-outline-primary">Filter</button>
+            </form>
+        </div>
+    </div>
+
+    <table class="table table-hover shadow-sm border">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Books)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.CategoryName</td>
+                    <td>
+                        <a asp-controller="Books" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">
+                            <i class="fa-solid fa-eye me-1"></i> Details
+                        </a>
+                        <a asp-controller="Books" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning text-white">
+                            <i class="fa-solid fa-pen me-1"></i> Edit
+                        </a>
+                        <a asp-controller="Books" asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">
+                            <i class="fa-solid fa-trash me-1"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

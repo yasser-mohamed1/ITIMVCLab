@@ -1,0 +1,39 @@
+@model CategoryDetailsViewModel
+
+<div class="container py-4">
+    <div class="d-flex align-items-center mb-4">
+        <h3 class="mb-0 me-3"><i class="fa-solid fa-circle-info text-info"></i> Category Details</h3>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-bordered mb-4">
+                <tr>
+                    <th class="bg-light" style="width: 30%;">Name</th>
+                    <td>@Model.Name</td>
+                </tr>
+                <tr>
+                    <th class="bg-light">Books Count</th>
+                    <td>@Model.BooksCount</td>
+                </tr>
+            </table>
+
+            @if (Model.BookTitles.Any())
+            {
+                <h5 class="mb-3">Books in this Category</h5>
+                <ul class="list-group mb-4">
+                    @foreach (var title in Model.BookTitles)
+                    {
+                        <li class="list-group-item">
+                            <i class="fa-solid fa-book me-2 text-primary"></i> @title
+                        </li>
+                    }
+                </ul>
+            }
+
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back to List
+            </a>
+        </div>
+    </div>
+</div>
